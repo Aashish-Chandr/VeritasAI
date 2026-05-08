@@ -1,0 +1,38 @@
+replicaCount: 2
+
+image:
+  repository: deepfake-detection
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: false
+  host: ""
+  annotations: {}
+  tls: []
+
+resources:
+  requests:
+    cpu: "500m"
+    memory: "1Gi"
+  limits:
+    cpu: "2"
+    memory: "4Gi"
+
+hpa:
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+env:
+  MODEL_ARCH: "efficientnetv2_s"
+  MLFLOW_TRACKING_URI: "http://mlflow:5000"
+  S3_BUCKET: "deepfake-detection-artifacts"
+  FRAME_SAMPLE_RATE: "10"
+  CONFIDENCE_THRESHOLD: "0.5"
+  MAX_FILE_SIZE_MB: "100"
+  LOG_LEVEL: "INFO"

@@ -1,0 +1,4 @@
+# file: C:\Users\ashis\OneDrive\Desktop\My OWN Project\src\deployment\loop.py
+# hypothesis_version: 6.151.10
+
+['HumanReviewAlert: %s', 'canary', 'canary_promotion', 'drift_alert', 'failed', 'idle', 'json', 'retraining', 'stage_error', 'staging_promotion']

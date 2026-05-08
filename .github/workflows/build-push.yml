@@ -1,0 +1,84 @@
+name: Build and Push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build multi-stage Docker image (SHA tag)
+        run: |
+          docker build \
+            -t ${{ secrets.ECR_REGISTRY }}/deepfake-detection:${{ github.sha }} \
+            -t ${{ secrets.ECR_REGISTRY }}/deepfake-detection:latest \
+            . || {
+            echo "ERROR: Docker build failed for commit ${{ github.sha }}. Check Dockerfile and build context."
+            exit 1
+          }
+
+      - name: Save image as artifact
+        run: |
+          docker save ${{ secrets.ECR_REGISTRY }}/deepfake-detection:${{ github.sha }} \
+            | gzip > image.tar.gz
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-image
+          path: image.tar.gz
+          retention-days: 1
+
+  push:
+    name: Push to ECR
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Download image artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: docker-image
+
+      - name: Load Docker image
+        run: |
+          gunzip -c image.tar.gz | docker load || {
+            echo "ERROR: Failed to load Docker image artifact. Build job may have failed."
+            exit 1
+          }
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        run: |
+          aws ecr get-login-password --region ${{ secrets.AWS_REGION }} \
+            | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }} || {
+            echo "ERROR: ECR login failed. Verify AWS credentials and ECR registry URL."
+            exit 1
+          }
+
+      - name: Push SHA-tagged image to ECR
+        run: |
+          docker push ${{ secrets.ECR_REGISTRY }}/deepfake-detection:${{ github.sha }} || {
+            echo "ERROR: Failed to push image tag '${{ github.sha }}' to ECR. Check network and IAM permissions."
+            exit 1
+          }
+
+      - name: Push latest-tagged image to ECR
+        run: |
+          docker push ${{ secrets.ECR_REGISTRY }}/deepfake-detection:latest || {
+            echo "ERROR: Failed to push 'latest' tag to ECR. Check network and IAM permissions."
+            exit 1
+          }

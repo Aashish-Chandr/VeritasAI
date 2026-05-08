@@ -1,0 +1,4 @@
+# file: C:\Users\ashis\OneDrive\Desktop\My OWN Project\src\deployment\canary.py
+# hypothesis_version: 6.151.10
+
+[0.0, 0.01, 0.1, 1.0, 1.2, 10.0, 100, '/', 'annotations', 'baseline_version', 'canary_deployment', 'data', 'event_type', 'final_canary_weight', 'metadata', 'new_version', 'outcome', 'promoted', 'query', 'result', 'rolled_back', 'true', 'utc_timestamp', 'value']

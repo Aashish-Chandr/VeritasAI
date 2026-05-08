@@ -1,0 +1,4 @@
+# file: C:\Users\ashis\OneDrive\Desktop\My OWN Project\src\pipeline\tracking.py
+# hypothesis_version: 6.151.10
+
+['Archived', 'Production', 'Staging', 'auc_roc', 'dataset_dvc_hash', 'f1_score', 'model_arch', 'precision', 'recall', 'train_loss', 'version_tag']

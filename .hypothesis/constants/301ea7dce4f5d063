@@ -1,0 +1,4 @@
+# file: C:\Users\ashis\OneDrive\Desktop\My OWN Project\src\config.py
+# hypothesis_version: 6.151.10
+
+[0.0, 0.1, 0.2, 0.5, 0.9, 1.0, 100, 900, 1000, 1024, 8000, 65536, '.env', '0.0.0.0', 'deepfake-detection', 'deepfake-detector', 'drift_snapshots/', 'efficientnetv2_s', 'ignore', 'local', 's3', 'us-east-1', 'utf-8', 'vit_base_patch16_224']

@@ -1,0 +1,4 @@
+# file: C:\Users\ashis\OneDrive\Desktop\My OWN Project\src\model\media.py
+# hypothesis_version: 6.151.10
+
+['.avi', '.bmp', '.flv', '.jpeg', '.jpg', '.mkv', '.mov', '.mp4', '.png', '.tiff', '.webm', '.webp', '.wmv']

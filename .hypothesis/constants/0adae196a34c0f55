@@ -1,0 +1,4 @@
+# file: C:\Users\ashis\OneDrive\Desktop\My OWN Project\src\deployment\audit.py
+# hypothesis_version: 6.151.10
+
+['a', 'audit_event %s', 'audit_log.jsonl', 'json', 'utf-8']
